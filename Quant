@@ -1,0 +1,1051 @@
+130.
+The	traffic	lights	at	three	different	signal	points	
+change after every 45 seconds, 75 seconds and 90 
+seconds respectively. If all change simultaneously 
+at	7	:	20	:	15	hours,	then	they	will	change	again	
+simultaneously at 
+
+
+45 = 3² × 5
+
+75 = 3 × 5²
+
+90 = 2 × 3² × 5
+
+LCM = 2 × 3² × 5²
+
+LCM = 2 × 9 × 25
+
+LCM = 450 seconds
+
+450 seconds = 7 minutes 30 seconds
+
+7:20:15
++7:30
+---------
+7:27:45
+
+from math import lcm
+from datetime import datetime, timedelta
+
+a = 45
+b = 75
+c = 90
+
+lcm_value = lcm(a, b, c)
+
+print("LCM =", lcm_value)
+
+start_time = datetime.strptime(
+    "07:20:15",
+    "%H:%M:%S"
+)
+
+result = start_time + timedelta(
+    seconds=lcm_value
+)
+
+print(
+    result.strftime("%H:%M:%S")
+)
+LCM = 450
+07:27:45
+from math import gcd
+
+def lcm(x, y):
+    return (x * y) // gcd(x, y)
+
+l1 = lcm(45, 75)
+
+final_lcm = lcm(l1, 90)
+
+print(final_lcm)
+
+
+from math import lcm
+from datetime import datetime
+from datetime import timedelta
+
+class TrafficSignal:
+
+    def __init__(
+        self,
+        a,
+        b,
+        c
+    ):
+        self.a = a
+        self.b = b
+        self.c = c
+
+    def calculate(self):
+
+        value = lcm(
+            self.a,
+            self.b,
+            self.c
+        )
+
+        start = datetime.strptime(
+            "07:20:15",
+            "%H:%M:%S"
+        )
+
+        result = start + timedelta(
+            seconds=value
+        )
+
+        return result
+
+signal = TrafficSignal(
+    45,
+    75,
+    90
+)
+
+print(signal.calculate())
+
+function gcd(a,b)
+{
+    while(b !== 0)
+    {
+        let temp = b;
+
+        b = a % b;
+
+        a = temp;
+    }
+
+    return a;
+}
+
+function lcm(a,b)
+{
+    return (a*b)/gcd(a,b);
+}
+
+let value = lcm(
+    lcm(45,75),
+    90
+);
+
+console.log(
+    "LCM =",
+    value
+);
+
+let date = new Date();
+
+date.setHours(7);
+date.setMinutes(20);
+date.setSeconds(15);
+
+date.setSeconds(
+    date.getSeconds() +
+    value
+);
+
+console.log(
+    date.toLocaleTimeString()
+);
+
+7:27:45 AM
+import java.time.LocalTime;
+
+public class TrafficSignal
+{
+    static long gcd(
+        long a,
+        long b
+    )
+    {
+        while(b != 0)
+        {
+            long temp = b;
+
+            b = a % b;
+
+            a = temp;
+        }
+
+        return a;
+    }
+
+    static long lcm(
+        long a,
+        long b
+    )
+    {
+        return (a*b)/gcd(a,b);
+    }
+
+    public static void main(
+        String[] args
+    )
+    {
+        long value =
+            lcm(
+                lcm(45,75),
+                90
+            );
+
+        LocalTime time =
+            LocalTime.of(
+                7,
+                20,
+                15
+            );
+
+        time =
+            time.plusSeconds(
+                value
+            );
+
+        System.out.println(
+            "Answer = " +
+            time
+        );
+    }
+}
+Answer = 07:27:45
+
+
+from pyspark.sql import SparkSession
+from math import lcm
+
+spark = SparkSession.builder \
+    .appName("TrafficSignal") \
+    .getOrCreate()
+
+data = [
+
+    (45,),
+    (75,),
+    (90,)
+
+]
+
+df = spark.createDataFrame(
+    data,
+    ["seconds"]
+)
+
+df.show()
+
+answer = lcm(
+    lcm(45,75),
+    90
+)
+
+print(
+    "LCM =",
+    answer
+)
+LCM = 450
+
+from pyspark.sql.functions import col
+
+df = spark.createDataFrame(
+
+    [
+        (45,),
+        (75,),
+        (90,)
+    ],
+
+    ["interval"]
+
+)
+
+df.show()
+
++--------+
+|interval|
++--------+
+|45      |
+|75      |
+|90      |
++--------+
+
+
+45 = 3² × 5
+75 = 3 × 5²
+90 = 2 × 3² × 5
+
+LCM = 450 sec
+
+450 sec = 7 min 30 sec
+
+7:20:15 + 7:30
+
+= 7:27:45
+
+129.
+
+The greatest four digit number which is exactly 
+divisible by each one of the numbers 12, 18, 21 and 28
+
+12 = 2² × 3
+18 = 2 × 3²
+21 = 3 × 7
+28 = 2² × 7
+
+= 2² × 3² × 7
+= 4 × 9 × 7
+= 252
+
+9999
+9999 ÷ 252 = 39 remainder 171
+252 × 39 = 9828
+
+
+from math import lcm
+
+numbers = [12, 18, 21, 28]
+
+lcm_value = lcm(*numbers)
+
+greatest_four_digit = (9999 // lcm_value) * lcm_value
+
+print("LCM =", lcm_value)
+print("Answer =", greatest_four_digit)
+
+LCM = 252
+Answer = 9828
+
+
+from math import gcd
+
+def lcm(a, b):
+    return (a * b) // gcd(a, b)
+
+nums = [12, 18, 21, 28]
+
+result = nums[0]
+
+for n in nums[1:]:
+    result = lcm(result, n)
+
+answer = (9999 // result) * result
+
+print(answer)
+
+function gcd(a, b) {
+    while (b !== 0) {
+        let temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+function lcm(a, b) {
+    return (a * b) / gcd(a, b);
+}
+
+let numbers = [12, 18, 21, 28];
+
+let result = numbers[0];
+
+for (let i = 1; i < numbers.length; i++) {
+    result = lcm(result, numbers[i]);
+}
+
+let answer =
+    Math.floor(9999 / result) * result;
+
+console.log("LCM =", result);
+console.log("Answer =", answer);
+
+LCM = 252
+Answer = 9828
+
+package main
+
+import "fmt"
+
+func gcd(a, b int) int {
+	for b != 0 {
+		a, b = b, a%b
+	}
+	return a
+}
+
+func lcm(a, b int) int {
+	return (a * b) / gcd(a, b)
+}
+
+func main() {
+
+	numbers := []int{12, 18, 21, 28}
+
+	result := numbers[0]
+
+	for i := 1; i < len(numbers); i++ {
+		result = lcm(result, numbers[i])
+	}
+
+	answer := (9999 / result) * result
+
+	fmt.Println("LCM =", result)
+	fmt.Println("Answer =", answer)
+}
+LCM = 252
+Answer = 9828
+
+
+WITH calculation AS
+(
+    SELECT
+        252 AS lcm_value
+)
+
+SELECT
+    FLOOR(9999 / lcm_value) * lcm_value
+    AS answer
+FROM calculation;
+
+ANSWER
+------
+9828
+
+SET @lcm_value = 252;
+
+SELECT
+    FLOOR(9999 / @lcm_value) *
+    @lcm_value AS answer;
+
+Sabse pehle 12, 18, 21 aur 28 ka LCM nikalte hain. Prime factorization se LCM = 252 aata hai. 
+Fir sabse bada 4-digit number 9999 ko 252 se divide karte hain. Quotient 39 aata hai.
+252 × 39 = 9828. Isliye sabse bada 4-digit number jo 12, 18, 21 aur 28 sabse exactly divisible hai, woh 9828 hai. ✅
+9828
+
+
+
+128.
+The	ratio	of	two	numbers	is	3	:	4	and	their	LCM	is	
+120.  The sum of numbers is 
+
+3 : 4
+120
+3x and 4x
+LCM(3x, 4x) = 12x
+12x = 120
+x = 10
+3 × 10 = 30
+
+4 × 10 = 40
+30 + 40 = 70
+
+
+ratio1 = 3
+ratio2 = 4
+
+lcm_value = 120
+
+x = lcm_value // 12
+
+num1 = ratio1 * x
+num2 = ratio2 * x
+
+sum_numbers = num1 + num2
+
+print("First Number =", num1)
+print("Second Number =", num2)
+print("Sum =", sum_numbers)
+
+First Number = 30
+Second Number = 40
+Sum = 70
+
+def find_sum(r1, r2, lcm_value):
+
+    x = lcm_value // 12
+
+    num1 = r1 * x
+    num2 = r2 * x
+
+    return num1 + num2
+
+print(
+    find_sum(3, 4, 120)
+)
+
+70
+
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    int ratio1 = 3;
+    int ratio2 = 4;
+
+    int lcm = 120;
+
+    int x = lcm / 12;
+
+    int num1 = ratio1 * x;
+    int num2 = ratio2 * x;
+
+    int sum = num1 + num2;
+
+    cout << "First Number = "
+         << num1 << endl;
+
+    cout << "Second Number = "
+         << num2 << endl;
+
+    cout << "Sum = "
+         << sum << endl;
+
+    return 0;
+}
+First Number = 30
+Second Number = 40
+Sum = 70
+
+#include <stdio.h>
+
+int main()
+{
+    int ratio1 = 3;
+    int ratio2 = 4;
+
+    int lcm = 120;
+
+    int x = lcm / 12;
+
+    int num1 = ratio1 * x;
+    int num2 = ratio2 * x;
+
+    int sum = num1 + num2;
+
+    printf(
+        "First Number = %d\n",
+        num1
+    );
+
+    printf(
+        "Second Number = %d\n",
+        num2
+    );
+
+    printf(
+        "Sum = %d\n",
+        sum
+    );
+
+    return 0;
+}
+First Number = 30
+Second Number = 40
+Sum = 70
+
+
+package main
+
+import "fmt"
+
+func main() {
+
+	ratio1 := 3
+	ratio2 := 4
+
+	lcm := 120
+
+	x := lcm / 12
+
+	num1 := ratio1 * x
+	num2 := ratio2 * x
+
+	sum := num1 + num2
+
+	fmt.Println(
+		"First Number =",
+		num1,
+	)
+
+	fmt.Println(
+		"Second Number =",
+		num2,
+	)
+
+	fmt.Println(
+		"Sum =",
+		sum,
+	)
+}
+First Number = 30
+Second Number = 40
+Sum = 70
+
+LCM(3x,4x) = 12x
+12x = 120
+x = 10
+30 and 40
+30 + 40 = 70
+
+
+
+from math import gcd
+
+class HCFPairs:
+
+    def __init__(self, total, hcf):
+        self.total = total
+        self.hcf = hcf
+
+    def count_pairs(self):
+
+        target = self.total // self.hcf
+
+        count = 0
+
+        pairs = []
+
+        for a in range(1, target):
+
+            b = target - a
+
+            if gcd(a, b) == 1:
+
+                count += 1
+
+                pairs.append((a, b))
+
+        return count, pairs
+
+
+obj = HCFPairs(99, 9)
+
+count, pairs = obj.count_pairs()
+
+print("Count =", count)
+
+print("Pairs =", pairs)
+
+Count = 10
+
+
+from math import gcd
+
+class Pair:
+
+    def __init__(self, x, y):
+
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+
+        return f"({self.x},{self.y})"
+
+
+class PairFinder:
+
+    def __init__(self, total, hcf):
+
+        self.total = total
+        self.hcf = hcf
+
+    def solve(self):
+
+        target = self.total // self.hcf
+
+        result = []
+
+        for a in range(1, target):
+
+            b = target - a
+
+            if gcd(a, b) == 1:
+
+                result.append(
+                    Pair(
+                        a * self.hcf,
+                        b * self.hcf
+                    )
+                )
+
+        return result
+
+
+finder = PairFinder(99, 9)
+
+pairs = finder.solve()
+
+for p in pairs:
+
+    print(p)
+
+print(
+    "Total Pairs =",
+    len(pairs)
+)
+
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+class HCFPairs
+{
+private:
+
+    int total;
+    int hcf;
+
+public:
+
+    HCFPairs(int t, int h)
+    {
+        total = t;
+        hcf = h;
+    }
+
+    int gcd(int a, int b)
+    {
+        while(b)
+        {
+            int temp = b;
+
+            b = a % b;
+
+            a = temp;
+        }
+
+        return a;
+    }
+
+    void solve()
+    {
+        int target = total / hcf;
+
+        int count = 0;
+
+        for(int a=1;a<target;a++)
+        {
+            int b = target - a;
+
+            if(gcd(a,b)==1)
+            {
+                count++;
+            }
+        }
+
+        cout
+        << "Pairs = "
+        << count
+        << endl;
+    }
+};
+
+int main()
+{
+    HCFPairs obj(99,9);
+
+    obj.solve();
+
+    return 0;
+}
+Pairs = 10
+
+class HCFPairs
+{
+    int total;
+
+    int hcf;
+
+    HCFPairs(
+        int total,
+        int hcf
+    )
+    {
+        this.total = total;
+
+        this.hcf = hcf;
+    }
+
+    int gcd(
+        int a,
+        int b
+    )
+    {
+        while(b != 0)
+        {
+            int temp = b;
+
+            b = a % b;
+
+            a = temp;
+        }
+
+        return a;
+    }
+
+    void solve()
+    {
+        int target =
+            total / hcf;
+
+        int count = 0;
+
+        for(
+            int a=1;
+            a<target;
+            a++
+        )
+        {
+            int b =
+                target - a;
+
+            if(
+                gcd(a,b)==1
+            )
+            {
+                count++;
+            }
+        }
+
+        System.out.println(
+            "Pairs = " +
+            count
+        );
+    }
+}
+
+public class Main
+{
+    public static void main(
+        String[] args
+    )
+    {
+        HCFPairs obj =
+            new HCFPairs(
+                99,
+                9
+            );
+
+        obj.solve();
+    }
+}
+
+package main
+
+import "fmt"
+
+type PairSolver struct {
+	Total int
+	HCF   int
+}
+
+func gcd(a, b int) int {
+	for b != 0 {
+		a, b = b, a%b
+	}
+	return a
+}
+
+func (p PairSolver) Solve() int {
+
+	target := p.Total / p.HCF
+
+	count := 0
+
+	for a := 1; a < target; a++ {
+
+		b := target - a
+
+		if gcd(a, b) == 1 {
+
+			count++
+		}
+	}
+
+	return count
+}
+
+func main() {
+
+	obj := PairSolver{
+		Total: 99,
+		HCF:   9,
+	}
+
+	fmt.Println(
+		obj.Solve(),
+	)
+}
+class PairFinder
+{
+    constructor(
+        total,
+        hcf
+    )
+    {
+        this.total = total;
+
+        this.hcf = hcf;
+    }
+
+    gcd(a,b)
+    {
+        while(b!==0)
+        {
+            let temp=b;
+
+            b=a%b;
+
+            a=temp;
+        }
+
+        return a;
+    }
+
+    solve()
+    {
+        let target =
+            this.total /
+            this.hcf;
+
+        let count = 0;
+
+        for(
+            let a=1;
+            a<target;
+            a++
+        )
+        {
+            let b =
+                target-a;
+
+            if(
+                this.gcd(a,b)==1
+            )
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+}
+
+let obj =
+new PairFinder(
+    99,
+    9
+);
+
+console.log(
+    obj.solve()
+);
+
+from pyspark.sql import SparkSession
+from math import gcd
+
+spark = SparkSession.builder \
+    .appName("HCFPairs") \
+    .getOrCreate()
+
+target = 11
+
+pairs = []
+
+for a in range(1, target):
+
+    b = target - a
+
+    if gcd(a, b) == 1:
+
+        pairs.append(
+            (a, b)
+        )
+
+df = spark.createDataFrame(
+    pairs,
+    ["a", "b"]
+)
+
+df.show()
+
+print(
+    "Total Pairs =",
+    df.count()
+)
+
++---+---+
+| a | b |
++---+---+
+| 1 |10 |
+| 2 | 9 |
+| 3 | 8 |
+| 4 | 7 |
+| 5 | 6 |
+| 6 | 5 |
+| 7 | 4 |
+| 8 | 3 |
+| 9 | 2 |
+|10 | 1 |
++---+---+
+
+Total Pairs = 10
+
+(1,10),(2,9),(3,8),(4,7),(5,6),
+(6,5),(7,4),(8,3),(9,2),(10,1)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
